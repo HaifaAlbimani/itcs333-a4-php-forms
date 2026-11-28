@@ -7,19 +7,27 @@ declare(strict_types=1);
  */
 
 function validate_required(string $v): bool
-{
+{       if(trim($v)!==""){
+    return true;
+}
     // TODO: return true when $v is not empty after trimming
     return false;
 }
 
 function validate_email(string $v): bool
 {
+    if(filter_var($v, FILTER_VALIDATE_EMAIL) !==false){
+    return true;
+}
     // TODO: return true when $v is a valid email address
     return false;
 }
 
 function validate_length(string $v, int $min, int $max): bool
 {
+   if(mb_strlen($v)>=$min&&mb_strlen($v)<=$max){
+          return true;
+   }
     // TODO: return true when mb_strlen($v) is within [$min, $max]
     return false;
 }
